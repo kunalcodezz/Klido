@@ -267,7 +267,7 @@ function MainAppLayout() {
             <Header />
             <main id="main-content" className="flex-1">
               <Routes>
-                <Route path="/" element={<CmsRouteHandler slug="/" fallbackComponent={HomePage} />} />
+                <Route path="/" element={<HomePage />} />
                 <Route path="/services" element={<Navigate to="/#services" replace />} />
                 <Route path="/approach" element={<Navigate to="/#approach" replace />} />
                 <Route path="/about" element={<Navigate to="/#about" replace />} />
