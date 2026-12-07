@@ -15,10 +15,10 @@
     --accent-lime: #c2f81a;
   }
 
-  /* Prevent horizontal scroll on all screens */
+  /* Prevent horizontal scroll on all screens without breaking position: sticky */
   html,
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
     max-width: 100%;
   }
 

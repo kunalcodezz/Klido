@@ -80,10 +80,10 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href="/#scope-planner"
+                    href="/#work"
                     className="transition-colors duration-150 hover:text-[#0D1126]"
                   >
-                    Scope Planner
+                    Client Work
                   </a>
                 </li>
                 <li>
@@ -91,7 +91,7 @@ export function Footer() {
                     href="/#approach"
                     className="transition-colors duration-150 hover:text-[#0D1126]"
                   >
-                    Audit Standards
+                    How We Work
                   </a>
                 </li>
                 <li>
