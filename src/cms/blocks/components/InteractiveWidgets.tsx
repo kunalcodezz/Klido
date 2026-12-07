@@ -6,4 +6,3 @@ export { BrandsSection } from '../../../components/BrandsSection';
 export { PricingSection } from '../../../components/PricingSection';
 export { HowWeWorkSection } from '../../../components/HowWeWorkSection';
 export { FAQSection } from '../../../components/FAQSection';
-export { SeniorStudioSection } from '../../../components/SeniorStudioSection';

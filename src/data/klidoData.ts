@@ -441,8 +441,6 @@ export const STUDIO_IMAGES = {
   logo: klidoLogoImg,
   hero: klidodeskImg,
   strategyDesk: klidodeskImg,
-  studioInterior: klidodeskImg,
-  brandDesk: klidodeskImg,
   brandHashi: hashiImg,
   brandSaanjh: saanjhImg,
   brandZegore: zegoreImg,

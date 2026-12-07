@@ -1,7 +1,5 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { STUDIO_IMAGES } from '../data/klidoData';
-import { ResilientImage } from '../components/ResilientImage';
 import { BrandsSection } from '../components/BrandsSection';
 
 const STUDIO_DISCIPLINES = [
@@ -48,7 +46,7 @@ const OPERATING_PRINCIPLES = [
 export function AboutPage() {
   return (
     <div>
-      {/* Studio Intro */}
+      {/* Agency Intro */}
       <section className="border-b border-[#E5E9F2] bg-[#F7F9FE] py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
@@ -57,26 +55,17 @@ export function AboutPage() {
                 className="inline-block h-[3px] w-5 rounded-full bg-[#C2F81A]"
                 aria-hidden="true"
               />
-              <span>About Klido Studio</span>
+              <span>About Klido</span>
             </div>
             <h1 className="font-display mt-3 text-balance text-3xl font-bold tracking-tight text-[#0D1126] sm:text-4xl lg:text-5xl">
-              An independent studio built to connect analytical media with clear design.
+              A performance-focused agency connecting analytical media with clear design.
             </h1>
             <p className="mt-5 text-base leading-relaxed text-[#4A5268] sm:text-lg">
               Klido was founded around a straightforward observation: most companies split
               paid acquisition, social, influencer campaigns, operations, and analytics
-              across disconnected vendors. We operate as one compact studio so strategy,
+              across disconnected vendors. We operate as one unified team so strategy,
               operations, creative, and measurement move together.
             </p>
-          </div>
-
-          <div className="mt-10">
-            <ResilientImage
-              src={STUDIO_IMAGES.studioInterior}
-              alt="Inside the Klido studio workspace in natural daylight with oak tables and birch shelving"
-              aspectClassName="aspect-video"
-              caption="Klido studio workspace · Working with consumer and B2B brands globally."
-            />
           </div>
         </div>
       </section>
@@ -114,13 +103,13 @@ export function AboutPage() {
       {/* Brands We Work With */}
       <BrandsSection />
 
-      {/* Studio Disciplines Directory */}
+      {/* Core Disciplines Directory */}
       <section className="bg-[#F7F9FE] py-16 sm:py-20">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <h2 className="font-display text-2xl font-semibold tracking-tight text-[#0D1126]">
-                Core studio disciplines
+                Core disciplines
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#4A5268]">
                 Every client account pairs senior practitioners across these four functions,

@@ -646,7 +646,7 @@ export function ContactSection({
                   <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#4A5268]">
                     Thank you for reaching out,{' '}
                     <strong className="text-[#0D1126]">{submittedInfo.name}</strong>. Your
-                    message has been successfully delivered to the Klido studio team.
+                    message has been successfully delivered to the Klido team.
                     (Note: We encountered an issue sending the automated copy to{' '}
                     <strong className="text-[#0D1126]">{submittedInfo.email}</strong>, but
                     our team has your inquiry on file and will reach out to you within one

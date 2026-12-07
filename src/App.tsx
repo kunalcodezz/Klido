@@ -97,9 +97,9 @@ const PAGE_FALLBACK_METADATA: Record<string, { title: string; description: strin
       'Clear sequences, verifiable tracking, and zero black-box management. How Klido onboards accounts, audits diagnostic hygiene, and collaborates week to week.',
   },
   '/about': {
-    title: 'About Klido Studio | Independent Digital Marketing',
+    title: 'About Klido | Performance Digital Marketing Agency',
     description:
-      'An independent studio built to connect analytical media with clear design. Learn about Klido’s values, operating principles, and multidisciplinary team.',
+      'A performance-focused digital marketing agency built to connect analytical media with clear design. Learn about Klido’s values and operating principles.',
   },
   '/contact': {
     title: 'Contact Klido | Let’s Build Something Great Together',

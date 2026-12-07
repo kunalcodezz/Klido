@@ -5,7 +5,6 @@ import { TextBlock, HeadingBlock, ImageBlock } from './components/PrimitiveBlock
 import {
   BrandsCollectionBlock,
   ServicesCollectionBlock,
-  StudioCollectionBlock,
   HowWeWorkCollectionBlock,
   FaqCollectionBlock,
 } from './components/CollectionBlocks';
@@ -27,8 +26,6 @@ export const blockRegistry: Record<string, React.ComponentType<{ block: CmsBlock
   'brands-section': BrandsCollectionBlock,
   'services-grid': ServicesCollectionBlock,
   pricing: ServicesCollectionBlock,
-  'senior-studio': StudioCollectionBlock,
-  studio: StudioCollectionBlock,
   statistics: HowWeWorkCollectionBlock,
   'how-we-work': HowWeWorkCollectionBlock,
   faq: FaqCollectionBlock,

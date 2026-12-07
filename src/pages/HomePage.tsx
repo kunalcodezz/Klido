@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { HeroSection } from '../components/HeroSection';
 import { BrandsSection } from '../components/BrandsSection';
-import { SeniorStudioSection } from '../components/SeniorStudioSection';
 import { PricingSection } from '../components/PricingSection';
 import { HowWeWorkSection } from '../components/HowWeWorkSection';
 import { ContactSection } from '../components/ContactSection';
@@ -377,46 +376,17 @@ export function HomePage() {
       {/* SECTION 4: ABOUT (#about)                                                */}
       {/* ========================================================================= */}
       <section id="about" className="scroll-mt-24">
-        {/* Senior Studio Positioning */}
-        <SeniorStudioSection />
-
-        {/* Agency Introduction & Workspace */}
-        <div className="border-b border-[#E5E9F2] bg-[#F7F9FE] py-14 sm:py-18 lg:py-20">
+        {/* Operating Principles */}
+        <div className="border-t border-b border-[#E5E9F2] bg-white py-14 sm:py-18">
           <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 text-sm font-medium text-[#4A5268]">
-                <span
-                  className="inline-block h-[3px] w-5 rounded-full bg-[#C2F81A]"
-                  aria-hidden="true"
-                />
-                <span>About Klido Studio</span>
-              </div>
-              <h2 className="font-display mt-3 text-balance text-3xl font-bold tracking-tight text-[#0D1126] sm:text-4xl lg:text-5xl">
-                An independent studio built to connect analytical media with clear design.
-              </h2>
-              <p className="mt-5 text-base leading-relaxed text-[#4A5268] sm:text-lg">
-                Klido was founded around a straightforward observation: most companies split
-                paid acquisition, social, influencer campaigns, operations, and analytics
-                across disconnected vendors. We operate as one compact studio so strategy,
-                operations, creative, and measurement move together.
-              </p>
-            </div>
-
-            <div className="mt-10">
-              <ResilientImage
-                src={STUDIO_IMAGES.studioInterior}
-                alt="Inside the Klido studio workspace in natural daylight with oak tables and birch shelving"
-                aspectClassName="aspect-video"
-                caption="Klido studio workspace · Working with consumer and B2B brands globally."
+            <div className="inline-flex items-center gap-2 text-sm font-medium text-[#4A5268]">
+              <span
+                className="inline-block h-[3px] w-5 rounded-full bg-[#C2F81A]"
+                aria-hidden="true"
               />
+              <span>Operating Principles</span>
             </div>
-          </div>
-        </div>
-
-        {/* Studio Values & Operating Principles */}
-        <div className="border-b border-[#E5E9F2] bg-white py-14 sm:py-18">
-          <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-            <h3 className="font-display text-2xl font-semibold tracking-tight text-[#0D1126] sm:text-3xl">
+            <h3 className="font-display mt-2.5 text-2xl font-semibold tracking-tight text-[#0D1126] sm:text-3xl">
               Three principles guiding our work
             </h3>
 
