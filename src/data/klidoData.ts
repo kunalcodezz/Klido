@@ -1,8 +1,5 @@
 import klidoLogoImg from '../assets/images/Klido_Logo.png';
 import klidodeskImg from '../assets/images/klidodesk.png';
-import hashiImg from '../assets/images/Hashi.png';
-import saanjhImg from '../assets/images/saanjhbyriya.png';
-import zegoreImg from '../assets/images/ZEGORE.png';
 
 export interface PracticeArea {
   id: string;
@@ -405,35 +402,49 @@ export const OPERATING_BOUNDARIES = [
 export interface ClientBrand {
   index: string;
   name: string;
+  category: string;
   scopes: string[];
   filterKeys: ('ops' | 'social' | 'influencer')[];
   description: string;
+  tags?: string[];
+  image: string;
+  objectPosition?: string;
 }
 
 export const CLIENT_BRANDS: ClientBrand[] = [
   {
     index: '01.',
-    name: 'HashiBusiness',
-    scopes: ['Business ops'],
+    name: 'Hashi',
+    category: 'Business Ops',
+    scopes: ['Business Ops'],
     filterKeys: ['ops'],
     description:
       'Helping businesses streamline their operations with smarter business solutions, efficient workflows, and a focus on sustainable growth.',
+    tags: ['Smart Solutions', 'Workflows', 'Growth'],
+    image: '/assets/aistudio/hashi-logo-3x4-v2_8044d45a.webp',
+    objectPosition: '50% 50%',
   },
   {
     index: '02.',
     name: 'Saanjh by Riya',
+    category: 'Social, Ops, Influencer',
     scopes: ['Social', 'Ops', 'Influencer'],
     filterKeys: ['social', 'ops', 'influencer'],
     description:
       'A creative candle brand bringing warmth and elegance to everyday spaces through thoughtfully crafted candles and meaningful gifting experiences.',
+    image: '/assets/aistudio/saanjh-by-riya-logo-3x4_80cef6bd.webp',
+    objectPosition: '50% 50%',
   },
   {
     index: '03.',
     name: 'Zegore',
+    category: 'Influencer, Social',
     scopes: ['Influencer', 'Social'],
     filterKeys: ['influencer', 'social'],
     description:
       'Building a distinctive brand presence through strategic digital solutions, creative positioning, and a focus on connecting with the right audience.',
+    image: '/assets/aistudio/zegore-logo-3x4_ca036725.webp',
+    objectPosition: '50% 50%',
   },
 ];
 
@@ -441,8 +452,8 @@ export const STUDIO_IMAGES = {
   logo: klidoLogoImg,
   hero: klidodeskImg,
   strategyDesk: klidodeskImg,
-  brandHashi: hashiImg,
-  brandSaanjh: saanjhImg,
-  brandZegore: zegoreImg,
+  brandHashi: '/assets/aistudio/hashi-logo-3x4-v2_8044d45a.webp',
+  brandSaanjh: '/assets/aistudio/saanjh-by-riya-logo-3x4_80cef6bd.webp',
+  brandZegore: '/assets/aistudio/zegore-logo-3x4_ca036725.webp',
 };
 

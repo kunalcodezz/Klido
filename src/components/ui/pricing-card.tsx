@@ -1,20 +1,11 @@
 import { useRef } from 'react';
 import NumberFlow from '@number-flow/react';
 import { motion, useInView, useReducedMotion } from 'motion/react';
-import {
-  ArrowUpRight,
-  Check,
-  Infinity as InfinityIcon,
-  Layers,
-  Settings,
-  TrendingUp,
-  Users,
-} from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import type {
   BillingCycle,
   PricingPlan,
-  PricingPlanId,
 } from '../../data/pricing-plans';
 
 export function formatInr(amount: number) {
@@ -25,29 +16,15 @@ export function formatInr(amount: number) {
   }).format(amount);
 }
 
-function PlanMark({
-  id,
-  recommended,
-}: {
-  id: PricingPlanId;
-  recommended?: boolean;
-}) {
-  const iconClass = recommended
-    ? 'h-5 w-5 text-white'
-    : 'h-5 w-5 text-[#123FFF]';
-
-  switch (id) {
-    case 'meta-ads':
-      return <InfinityIcon className={iconClass} aria-hidden="true" />;
-    case 'growth-bundle':
-      return <TrendingUp className={iconClass} aria-hidden="true" />;
-    case 'social-media-marketing':
-      return <Layers className={iconClass} aria-hidden="true" />;
-    case 'influencer-marketing':
-      return <Users className={iconClass} aria-hidden="true" />;
-    default:
-      return <Settings className={iconClass} aria-hidden="true" />;
-  }
+function PlanMark({ plan }: { plan: PricingPlan }) {
+  return (
+    <img
+      src={plan.logo}
+      alt={`${plan.name} logo`}
+      referrerPolicy="no-referrer"
+      className="h-full w-full object-contain"
+    />
+  );
 }
 
 export interface PricingCardProps {
@@ -119,13 +96,11 @@ export function PricingCard({
           <div className="flex items-center gap-3.5">
             <div
               className={cn(
-                'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl',
-                isRecommended
-                  ? 'bg-[#123FFF] shadow-[0_10px_24px_-8px_rgba(18,63,255,0.5)]'
-                  : 'border border-[#E5E9F2] bg-[#EEF2FF]',
+                'flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl',
+                plan.logoSurfaceClassName,
               )}
             >
-              <PlanMark id={plan.id} recommended={isRecommended} />
+              <PlanMark plan={plan} />
             </div>
             <div>
               <h3 className="font-display text-xl font-bold leading-snug tracking-tight text-[#0D1126]">

@@ -28,6 +28,8 @@ export interface PricingPlan {
   additionalHeading: string;
   additionalFeatures: string[];
   mappedDisciplines: string[];
+  logo: string;
+  logoSurfaceClassName: string;
 }
 
 export const YEARLY_DISCOUNT_PERCENT = 20;
@@ -54,6 +56,8 @@ export const PRICING_PLANS: PricingPlan[] = [
       'Email support',
     ],
     mappedDisciplines: ['Meta Ads'],
+    logo: '/assets/aistudio/image_dafaeff3.png',
+    logoSurfaceClassName: 'border border-[#E5E9F2] bg-white p-1',
   },
   {
     id: 'growth-bundle',
@@ -85,6 +89,8 @@ export const PRICING_PLANS: PricingPlan[] = [
       'Influencer Marketing',
       'Business Operations',
     ],
+    logo: '/assets/aistudio/growth_133cfc9b.jpg',
+    logoSurfaceClassName: 'border border-[#0D1126]/20 bg-black p-1 shadow-[0_10px_24px_-8px_rgba(13,17,38,0.35)]',
   },
   {
     id: 'social-media-marketing',
@@ -107,6 +113,8 @@ export const PRICING_PLANS: PricingPlan[] = [
       'Email support',
     ],
     mappedDisciplines: ['Social Media'],
+    logo: '/assets/aistudio/social_067f5490.png',
+    logoSurfaceClassName: 'border border-[#0D1126]/15 bg-black p-0.5',
   },
   {
     id: 'influencer-marketing',
@@ -129,6 +137,8 @@ export const PRICING_PLANS: PricingPlan[] = [
       'Email support',
     ],
     mappedDisciplines: ['Influencer Marketing'],
+    logo: '/assets/aistudio/influ_2037f702.jpg',
+    logoSurfaceClassName: 'border border-[#0D1126]/15 bg-black p-1',
   },
   {
     id: 'business-operations',
@@ -151,5 +161,7 @@ export const PRICING_PLANS: PricingPlan[] = [
       'Priority communication',
     ],
     mappedDisciplines: ['Business Operations'],
+    logo: '/assets/aistudio/bus_b00cd987.jpg',
+    logoSurfaceClassName: 'border border-[#E5E9F2] bg-white p-1',
   },
 ];
