@@ -15,6 +15,39 @@ export function AnimatedServiceCard({ service, index }: AnimatedServiceCardProps
   const prefersReducedMotion = useReducedMotion();
   const Icon = service.icon;
 
+  if (service.image) {
+    return (
+      <motion.article
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
+        whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{
+          duration: 0.45,
+          delay: prefersReducedMotion ? 0 : (index % 3) * 0.07,
+          ease: [0.16, 1, 0.3, 1],
+        }}
+        whileHover={prefersReducedMotion ? undefined : { y: -6 }}
+        className={cn(
+          'group relative flex h-[400px] flex-col overflow-hidden rounded-2xl border p-0 shadow-[0_14px_38px_-18px_rgba(13,17,38,0.12)] transition-shadow duration-200 hover:shadow-[0_24px_48px_-18px_rgba(13,17,38,0.24)] sm:h-[425px] lg:h-[440px]',
+          service.cardClassName,
+        )}
+      >
+        <img
+          src={service.image}
+          alt={`${service.title} — ${service.description}`}
+          referrerPolicy="no-referrer"
+          className={cn(
+            'h-full w-full object-cover min-[500px]:max-md:object-contain transition-transform duration-300 group-hover:scale-[1.02]',
+            service.imagePositionClassName ?? 'object-center',
+          )}
+        />
+
+        <h3 className="sr-only">{service.title}</h3>
+        <p className="sr-only">{service.description}</p>
+      </motion.article>
+    );
+  }
+
   return (
     <motion.article
       initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
@@ -100,17 +133,18 @@ interface ServiceCarouselProps {
 }
 
 export function ServiceCarousel({ services, className }: ServiceCarouselProps) {
+  const prefersReducedMotion = useReducedMotion();
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: 'start',
-    loop: false,
+    loop: true,
     slidesToScroll: 1,
-    containScroll: 'trimSnaps',
   });
 
-  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollPrev, setCanScrollPrev] = useState(true);
   const [canScrollNext, setCanScrollNext] = useState(true);
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [snapCount, setSnapCount] = useState(1);
+  const [snapCount, setSnapCount] = useState(services.length);
+  const [isPaused, setIsPaused] = useState(false);
 
   const onSelect = useCallback(() => {
     if (!emblaApi) return;
@@ -130,6 +164,39 @@ export function ServiceCarousel({ services, className }: ServiceCarouselProps) {
       emblaApi.off('reInit', onSelect);
     };
   }, [emblaApi, onSelect]);
+
+  // Auto-swipe every 2 seconds in a continuous loop
+  useEffect(() => {
+    if (!emblaApi || prefersReducedMotion || isPaused) return;
+
+    const advance = () => {
+      if (!document.hidden) {
+        emblaApi.scrollNext();
+      }
+    };
+
+    let intervalId = window.setInterval(advance, 2000);
+
+    const handlePointerDown = () => {
+      window.clearInterval(intervalId);
+    };
+
+    const handleReset = () => {
+      window.clearInterval(intervalId);
+      intervalId = window.setInterval(advance, 2000);
+    };
+
+    emblaApi.on('pointerDown', handlePointerDown);
+    emblaApi.on('select', handleReset);
+    emblaApi.on('pointerUp', handleReset);
+
+    return () => {
+      window.clearInterval(intervalId);
+      emblaApi.off('pointerDown', handlePointerDown);
+      emblaApi.off('select', handleReset);
+      emblaApi.off('pointerUp', handleReset);
+    };
+  }, [emblaApi, isPaused, prefersReducedMotion]);
 
   const scrollPrev = useCallback(() => {
     emblaApi?.scrollPrev();
@@ -152,6 +219,14 @@ export function ServiceCarousel({ services, className }: ServiceCarouselProps) {
       role="region"
       aria-roledescription="carousel"
       aria-label="Klido core services"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          setIsPaused(false);
+        }
+      }}
       onKeyDown={(e) => {
         if (e.key === 'ArrowLeft') {
           scrollPrev();
@@ -162,11 +237,11 @@ export function ServiceCarousel({ services, className }: ServiceCarouselProps) {
     >
       {/* Embla Viewport */}
       <div ref={emblaRef} className="overflow-hidden">
-        <div className="flex gap-6 py-4">
+        <div className="-ml-6 flex py-4">
           {services.map((service, index) => (
             <div
               key={service.id}
-              className="min-w-0 flex-[0_0_100%] md:flex-[0_0_calc(50%-12px)] lg:flex-[0_0_calc(33.3333%-16px)]"
+              className="min-w-0 flex-[0_0_100%] pl-6 md:flex-[0_0_50%] lg:flex-[0_0_33.3333%]"
             >
               <AnimatedServiceCard service={service} index={index} />
             </div>

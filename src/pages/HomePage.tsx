@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { HeroSection } from '../components/HeroSection';
 import { BrandsSection } from '../components/BrandsSection';
 import { ServicesCarouselSection } from '../components/ServicesCarouselSection';
@@ -9,7 +10,19 @@ import { FAQSection } from '../components/FAQSection';
 import type { SelectedPlanState } from '../components/ProjectBriefSection';
 
 export function HomePage() {
-  const [selectedPlan, setSelectedPlan] = useState<SelectedPlanState | null>(null);
+  const location = useLocation();
+  const routeSelectedPlan =
+    (location.state as { selectedPlan?: SelectedPlanState } | null)
+      ?.selectedPlan ?? null;
+  const [selectedPlan, setSelectedPlan] = useState<SelectedPlanState | null>(
+    routeSelectedPlan,
+  );
+
+  useEffect(() => {
+    if (routeSelectedPlan) {
+      setSelectedPlan(routeSelectedPlan);
+    }
+  }, [routeSelectedPlan]);
 
   const handlePlanSelect = (plan: SelectedPlanState) => {
     setSelectedPlan(plan);
