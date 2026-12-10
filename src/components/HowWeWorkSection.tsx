@@ -1,18 +1,13 @@
+import { Check } from 'lucide-react';
 import { StackingCards, StackingCardItem } from './ui/stacking-cards';
-import discoverImg from '../assets/images/process_discover_strategize_1796667913024.jpg';
-import createImg from '../assets/images/process_create_build_1796667912121.jpg';
-import launchImg from '../assets/images/process_launch_execute_1796667913060.jpg';
-import analyzeImg from '../assets/images/process_analyze_optimize_1796667912245.jpg';
-import scaleImg from '../assets/images/process_scale_grow_1796667913248.jpg';
+import { MethodIllustration } from './MethodIllustrations';
 
 interface WorkflowStage {
-  number: string;
+  number: '01' | '02' | '03' | '04';
   label: string;
   title: string;
   description: string;
-  image: string;
-  imageAlt: string;
-  surfaceClass: string;
+  deliverables: string[];
 }
 
 const WORKFLOW_STAGES: WorkflowStage[] = [
@@ -21,55 +16,48 @@ const WORKFLOW_STAGES: WorkflowStage[] = [
     label: 'STRATEGY',
     title: 'Discover & Strategize',
     description:
-      'Every successful campaign starts with understanding your business. We dive deep into your goals, audience, competitors and market positioning to build a strategy that actually makes sense.',
-    image: discoverImg,
-    imageAlt:
-      'Creative strategy workspace with printed research documents, brand moodboards, and campaign planning notes',
-    surfaceClass: 'bg-white',
+      'Every successful campaign starts with understanding your business. We dive deep into your goals, audience and competitors to build a strategy that actually makes sense.',
+    deliverables: [
+      'Goals & audience workshop',
+      'Competitor & market review',
+      'Positioning & campaign roadmap',
+    ],
   },
   {
     number: '02',
-    label: 'CREATIVE',
+    label: 'BUILD',
     title: 'Create & Build',
     description:
-      "From compelling creatives to high-converting websites, we turn strategic ideas into experiences that capture attention and communicate your brand's value.",
-    image: createImg,
-    imageAlt:
-      'Creative production studio desk displaying website interface layouts and typography grids',
-    surfaceClass: 'bg-[#F8FAFE]',
+      'Great strategy deserves great execution. We design the creatives, build the funnels and set up the automations, so everything is on brand, tested and ready to launch.',
+    deliverables: [
+      'Ad creatives & landing pages',
+      'Funnels & workflow automation',
+      'Tracking & QA before launch',
+    ],
   },
   {
     number: '03',
-    label: 'EXECUTION',
+    label: 'LAUNCH',
     title: 'Launch & Execute',
     description:
-      'We bring everything to life. From targeted advertising campaigns to influencer collaborations, we launch your brand with precision and purpose.',
-    image: launchImg,
-    imageAlt:
-      'Digital advertising campaign screens, social media content plans, and campaign launch setup',
-    surfaceClass: 'bg-white',
+      'Time to go live. We launch your campaigns across the right channels, manage budgets day to day and keep every moving part running smoothly, with clear updates along the way.',
+    deliverables: [
+      'Multi-channel campaign launch',
+      'Budget & bid management',
+      'Regular progress updates',
+    ],
   },
   {
     number: '04',
-    label: 'PERFORMANCE',
+    label: 'ANALYZE',
     title: 'Analyze & Optimize',
     description:
-      "We don't believe in guesswork. We track performance, study audience behavior and continuously optimize campaigns to improve conversions and maximize results.",
-    image: analyzeImg,
-    imageAlt:
-      'Marketing analytics and campaign performance metrics displayed on a modern laptop screen',
-    surfaceClass: 'bg-[#F8FAFE]',
-  },
-  {
-    number: '05',
-    label: 'GROWTH',
-    title: 'Scale & Grow',
-    description:
-      'Once we discover what works, we scale it. We focus on sustainable growth, stronger brand positioning and long-term business results.',
-    image: scaleImg,
-    imageAlt:
-      'Sunlit agency collaboration workspace showcasing growing brand campaign prints and expansion plans',
-    surfaceClass: 'bg-white',
+      'Once campaigns are live, the real work begins. We track what matters, find what is working and what is not, and keep refining so every rupee works harder.',
+    deliverables: [
+      'Performance tracking & dashboards',
+      'A/B testing & refinements',
+      'Clear, insight-led reporting',
+    ],
   },
 ];
 
@@ -79,7 +67,7 @@ export function HowWeWorkSection() {
   return (
     <section
       id="how-we-work"
-      className="relative scroll-mt-20 border-b border-[#E5E9F2] bg-white py-16 sm:py-20 lg:py-24"
+      className="relative scroll-mt-20 border-b border-[#E5E9F2] bg-[#F5F8FF] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
         {/* Section Introduction */}
@@ -101,63 +89,66 @@ export function HowWeWorkSection() {
         <StackingCards
           totalCards={totalCards}
           scaleMultiplier={0.035}
-          className="flex flex-col gap-[22vh] pb-6 sm:gap-[26vh] lg:gap-[30vh] lg:pb-10"
+          className="flex flex-col gap-[20vh] pb-6 sm:gap-[24vh] lg:gap-[28vh] lg:pb-10"
         >
-          {WORKFLOW_STAGES.map((stage, index) => {
-            return (
-              <StackingCardItem
-                key={stage.number}
-                index={index}
-                topOffsetBasePx={84}
-                topOffsetStepPx={12}
-              >
-                <article
-                  className={`overflow-hidden rounded-[24px] border border-[#E5E9F2] shadow-[0_24px_64px_-22px_rgba(13,17,38,0.14)] sm:rounded-[28px] ${stage.surfaceClass}`}
-                >
-                  <div className="grid gap-6 p-6 sm:gap-8 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-12 lg:p-12">
-                    {/* Left Side: Step Number, Label, Title, Description */}
-                    <div className="flex flex-col justify-between lg:col-span-6">
-                      <div>
-                        <div className="flex items-center gap-3 text-xs font-semibold tracking-[0.12em]">
-                          <span className="font-mono-tabular text-sm font-bold text-[#123FFF]">
-                            {stage.number}
-                          </span>
-                          <span className="text-[#CFD6E6]" aria-hidden="true">
-                            /
-                          </span>
-                          <span className="text-[#4A5268] uppercase">
-                            {stage.label}
-                          </span>
-                        </div>
-
-                        <h3 className="font-display mt-4 text-balance text-2xl font-bold leading-[1.12] tracking-[-0.025em] text-[#0D1126] sm:text-3xl lg:mt-5 lg:text-[2.5rem]">
-                          {stage.title}
-                        </h3>
-
-                        <p className="mt-4 max-w-lg text-sm leading-[1.65] text-[#4A5268] sm:text-base lg:mt-5 lg:text-[17px]">
-                          {stage.description}
-                        </p>
-                      </div>
+          {WORKFLOW_STAGES.map((stage, index) => (
+            <StackingCardItem
+              key={stage.number}
+              index={index}
+              topOffsetBasePx={84}
+              topOffsetStepPx={12}
+            >
+              <article className="overflow-hidden rounded-[26px] border border-[#EAEEF8] bg-white shadow-[0_24px_64px_-22px_rgba(18,63,255,0.11),0_8px_24px_-12px_rgba(13,17,38,0.06)] sm:rounded-[30px]">
+                <div className="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-12">
+                  {/* Left Side: Badge, Title, Description & 3 Deliverables */}
+                  <div className="lg:col-span-6">
+                    <div className="flex items-center gap-3">
+                      <span className="font-display inline-flex h-7 min-w-[36px] items-center justify-center rounded-lg bg-[#1641FF] px-2.5 text-xs font-bold tracking-wide text-white tabular-nums">
+                        {stage.number}
+                      </span>
+                      <span className="font-display text-xs font-semibold tracking-[0.14em] text-[#46526A] uppercase">
+                        {stage.label}
+                      </span>
+                      <span
+                        className="inline-block h-[2.5px] w-5 rounded-full bg-[#B4F000]"
+                        aria-hidden="true"
+                      />
                     </div>
 
-                    {/* Right Side: Large Editorial Visual */}
-                    <div className="lg:col-span-6">
-                      <div className="overflow-hidden rounded-2xl border border-[#E5E9F2] bg-[#F7F9FE]">
-                        <img
-                          src={stage.image}
-                          alt={stage.imageAlt}
-                          loading="lazy"
-                          decoding="async"
-                          referrerPolicy="no-referrer"
-                          className="aspect-[16/10] w-full object-cover sm:aspect-[4/3]"
-                        />
-                      </div>
-                    </div>
+                    <h3 className="font-display mt-5 text-balance text-2xl font-bold leading-[1.12] tracking-[-0.025em] text-[#0D1126] sm:text-3xl lg:text-[2.25rem]">
+                      {stage.title}
+                    </h3>
+
+                    <p className="mt-4 max-w-[445px] text-sm leading-[1.68] text-[#4A5368] sm:text-[15px]">
+                      {stage.description}
+                    </p>
+
+                    <ul className="mt-6 space-y-3">
+                      {stage.deliverables.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-center gap-3 text-sm font-medium text-[#0D1126]"
+                        >
+                          <span
+                            className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EEF3FF] text-[#1641FF]"
+                            aria-hidden="true"
+                          >
+                            <Check className="h-3 w-3" strokeWidth={2.75} />
+                          </span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                </article>
-              </StackingCardItem>
-            );
-          })}
+
+                  {/* Right Side: Custom Vector Illustration */}
+                  <div className="lg:col-span-6">
+                    <MethodIllustration stage={stage.number} />
+                  </div>
+                </div>
+              </article>
+            </StackingCardItem>
+          ))}
         </StackingCards>
       </div>
     </section>
