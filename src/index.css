@@ -98,3 +98,59 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+@keyframes klido-aurora-drift-a {
+  0% {
+    transform: translate3d(-4%, -3%, 0) scale(1) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(5%, 3%, 0) scale(1.06) rotate(2deg);
+  }
+  100% {
+    transform: translate3d(-2%, 4%, 0) scale(1.02) rotate(-1deg);
+  }
+}
+
+@keyframes klido-aurora-drift-b {
+  0% {
+    transform: translate3d(4%, 2%, 0) scale(1.03) rotate(2deg);
+  }
+  50% {
+    transform: translate3d(-5%, -3%, 0) scale(0.98) rotate(-3deg);
+  }
+  100% {
+    transform: translate3d(3%, -2%, 0) scale(1.05) rotate(1deg);
+  }
+}
+
+@keyframes klido-aurora-drift-c {
+  0% {
+    transform: translate3d(-2%, 3%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -4%, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(-3%, -1%, 0) scale(1.01);
+  }
+}
+
+.animate-klido-aurora-a {
+  animation: klido-aurora-drift-a 50s ease-in-out infinite alternate;
+}
+
+.animate-klido-aurora-b {
+  animation: klido-aurora-drift-b 56s ease-in-out infinite alternate;
+}
+
+.animate-klido-aurora-c {
+  animation: klido-aurora-drift-c 48s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-klido-aurora-a,
+  .animate-klido-aurora-b,
+  .animate-klido-aurora-c {
+    animation: none !important;
+  }
+}

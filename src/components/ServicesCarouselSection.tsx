@@ -1,4 +1,3 @@
-import { ArrowUpRight } from 'lucide-react';
 import { KLIDO_SERVICES } from '../data/servicesData';
 import { ServiceCarousel } from './ui/animated-service-card';
 
@@ -27,30 +26,10 @@ export function ServicesCarouselSection() {
             </p>
           </div>
 
-          <div className="shrink-0">
-            <a
-              href="#contact"
-              className="group inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[#CFD6E6] bg-white px-5 py-2.5 text-sm font-semibold text-[#0D1126] transition-colors duration-150 hover:border-[#0D1126] hover:bg-[#F7F9FE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#123FFF]"
-            >
-              <span>Discuss a Custom Scope</span>
-              <ArrowUpRight
-                className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
-            </a>
-          </div>
         </div>
 
         {/* Animated 8-Service Carousel */}
         <ServiceCarousel services={KLIDO_SERVICES} className="mt-10 sm:mt-12" />
-
-        {/* Growth Ecosystem Footer Line */}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E9F2] pt-6 text-xs text-[#6B7388] sm:text-sm">
-          <p className="font-medium text-[#0D1126]">
-            Marketing · Technology · Operations · Automation
-          </p>
-          <p>Drag or use arrows to explore all 8 core capabilities</p>
-        </div>
       </div>
     </div>
   );

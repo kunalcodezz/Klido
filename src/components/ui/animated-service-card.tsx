@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { cn } from '../../lib/utils';
-import { Button } from './button';
 import type { KlidoServiceItem } from '../../data/servicesData';
 
 interface AnimatedServiceCardProps {
@@ -140,30 +138,7 @@ export function ServiceCarousel({ services, className }: ServiceCarouselProps) {
     slidesToScroll: 1,
   });
 
-  const [canScrollPrev, setCanScrollPrev] = useState(true);
-  const [canScrollNext, setCanScrollNext] = useState(true);
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const [snapCount, setSnapCount] = useState(services.length);
   const [isPaused, setIsPaused] = useState(false);
-
-  const onSelect = useCallback(() => {
-    if (!emblaApi) return;
-    setCanScrollPrev(emblaApi.canScrollPrev());
-    setCanScrollNext(emblaApi.canScrollNext());
-    setSelectedIndex(emblaApi.selectedScrollSnap());
-    setSnapCount(emblaApi.scrollSnapList().length);
-  }, [emblaApi]);
-
-  useEffect(() => {
-    if (!emblaApi) return;
-    onSelect();
-    emblaApi.on('select', onSelect);
-    emblaApi.on('reInit', onSelect);
-    return () => {
-      emblaApi.off('select', onSelect);
-      emblaApi.off('reInit', onSelect);
-    };
-  }, [emblaApi, onSelect]);
 
   // Auto-swipe every 2 seconds in a continuous loop
   useEffect(() => {
@@ -206,13 +181,6 @@ export function ServiceCarousel({ services, className }: ServiceCarouselProps) {
     emblaApi?.scrollNext();
   }, [emblaApi]);
 
-  const scrollTo = useCallback(
-    (index: number) => {
-      emblaApi?.scrollTo(index);
-    },
-    [emblaApi],
-  );
-
   return (
     <div
       className={cn('relative', className)}
@@ -246,63 +214,6 @@ export function ServiceCarousel({ services, className }: ServiceCarouselProps) {
               <AnimatedServiceCard service={service} index={index} />
             </div>
           ))}
-        </div>
-      </div>
-
-      {/* Bottom Carousel Navigation & Progress Controls */}
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-2" role="tablist" aria-label="Service slides">
-          {Array.from({ length: snapCount }).map((_, idx) => {
-            const active = idx === selectedIndex;
-            return (
-              <button
-                key={idx}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                aria-label={`Go to slide ${idx + 1}`}
-                onClick={() => scrollTo(idx)}
-                className={cn(
-                  'min-h-[44px] px-1 flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#123FFF]',
-                )}
-              >
-                <span
-                  className={cn(
-                    'block h-1.5 rounded-full transition-all duration-200',
-                    active ? 'w-8 bg-[#123FFF]' : 'w-2.5 bg-[#CFD6E6] hover:bg-[#99A4BF]',
-                  )}
-                />
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="flex items-center gap-3">
-          <span className="font-mono-tabular mr-2 text-xs font-medium text-[#6B7388]">
-            {String(selectedIndex + 1).padStart(2, '0')} / {String(snapCount).padStart(2, '0')}
-          </span>
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            onClick={scrollPrev}
-            disabled={!canScrollPrev}
-            aria-label="Previous service"
-            className="rounded-full"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            onClick={scrollNext}
-            disabled={!canScrollNext}
-            aria-label="Next service"
-            className="rounded-full"
-          >
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Button>
         </div>
       </div>
     </div>

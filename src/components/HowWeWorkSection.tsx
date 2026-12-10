@@ -1,4 +1,3 @@
-import { ArrowDown } from 'lucide-react';
 import { StackingCards, StackingCardItem } from './ui/stacking-cards';
 import discoverImg from '../assets/images/process_discover_strategize_1796667913024.jpg';
 import createImg from '../assets/images/process_create_build_1796667912121.jpg';
@@ -96,19 +95,6 @@ export function HowWeWorkSection() {
           <h2 className="font-display mt-4 text-balance text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-[#0D1126] sm:text-5xl lg:text-[3.5rem]">
             Great work isn&apos;t accidental. It&apos;s a process.
           </h2>
-
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#4A5268] sm:text-lg">
-            From the first conversation to measurable growth, every step is designed to
-            move your business forward.
-          </p>
-
-          {/* Subtle Scroll Indicator */}
-          <div className="mt-7 inline-flex items-center gap-2.5 text-xs font-medium tracking-wide text-[#6B7388]">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#E5E9F2] bg-[#F7F9FE] text-[#123FFF]">
-              <ArrowDown className="h-3.5 w-3.5 animate-bounce" aria-hidden="true" />
-            </span>
-            <span>Scroll to explore the 5 stages</span>
-          </div>
         </div>
 
         {/* Stacking Cards Track */}
@@ -118,8 +104,6 @@ export function HowWeWorkSection() {
           className="flex flex-col gap-[22vh] pb-6 sm:gap-[26vh] lg:gap-[30vh] lg:pb-10"
         >
           {WORKFLOW_STAGES.map((stage, index) => {
-            const progressPercent = ((index + 1) / totalCards) * 100;
-
             return (
               <StackingCardItem
                 key={stage.number}
@@ -153,24 +137,6 @@ export function HowWeWorkSection() {
                         <p className="mt-4 max-w-lg text-sm leading-[1.65] text-[#4A5268] sm:text-base lg:mt-5 lg:text-[17px]">
                           {stage.description}
                         </p>
-                      </div>
-
-                      {/* Clean Progress Footer */}
-                      <div className="mt-6 border-t border-[#E5E9F2] pt-4 lg:mt-10 lg:pt-5">
-                        <div className="flex items-center justify-between text-xs text-[#6B7388]">
-                          <span className="font-mono-tabular font-medium text-[#0D1126]">
-                            Step {stage.number} of 0{totalCards}
-                          </span>
-                          <span className="font-mono-tabular">
-                            {Math.round(progressPercent)}%
-                          </span>
-                        </div>
-                        <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-[#E5E9F2]">
-                          <div
-                            className="h-full rounded-full bg-[#123FFF] transition-all duration-300"
-                            style={{ width: `${progressPercent}%` }}
-                          />
-                        </div>
                       </div>
                     </div>
 

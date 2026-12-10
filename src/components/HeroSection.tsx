@@ -1,4 +1,5 @@
 import { ArrowUpRight, CirclePlay, Layers, PlaySquare, Users } from 'lucide-react';
+import { AuroraBackground } from './ui/aurora-background';
 
 const CAPABILITY_ITEMS = [
   {
@@ -302,22 +303,11 @@ export function HeroSection() {
       id="home"
       className="relative flex flex-col justify-between overflow-hidden border-b border-[#E5E9F2] bg-[#F8FAFF] lg:min-h-[calc(100vh-72px)]"
     >
-      {/* Subtle diagonal soft-blue geometric background wash */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(154deg,#FFFFFF_0%,#F8FAFF_44%,#EDF3FF_44.2%,#F6F9FF_100%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-[#EEF4FF]/80 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-28 bottom-16 h-96 w-96 rounded-full bg-[#E6EEFF]/80 blur-3xl"
-      />
+      {/* Custom Klido Blue & Subtle Lime Aurora Background */}
+      <AuroraBackground />
 
       {/* Main Centered Hero Stage */}
-      <div className="relative mx-auto flex w-full max-w-[1320px] flex-1 items-center px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:px-10 lg:py-16">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-1 items-center px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:px-10 lg:py-16">
         <div className="grid w-full items-center gap-10 lg:grid-cols-12 lg:gap-4">
           {/* Left Floating Card Cluster (Desktop) */}
           <div className="relative hidden lg:col-span-3 lg:flex lg:min-h-[370px] lg:items-center lg:justify-center">

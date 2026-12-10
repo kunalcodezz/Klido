@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { cn } from '../../lib/utils';
 
 export interface GalleryItem {
@@ -439,72 +438,6 @@ export const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryP
                 </article>
               );
             })}
-          </div>
-        </div>
-
-        {/* Minimal Editorial Gallery Controls */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-4 sm:mt-6">
-          <div
-            className="flex flex-wrap items-center gap-2 sm:gap-5"
-            role="tablist"
-            aria-label="Select featured brand"
-          >
-            {items.map((item, idx) => {
-              const active = idx === activeIndex;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => rotateToIndex(idx)}
-                  className={cn(
-                    'group inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap px-1.5 text-xs font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#123FFF] sm:text-sm',
-                    active ? 'text-[#0D1126]' : 'text-[#6B7388] hover:text-[#0D1126]',
-                  )}
-                >
-                  <span
-                    className={cn(
-                      'font-mono-tabular text-[11px] font-semibold',
-                      active ? 'text-[#123FFF]' : 'text-[#99A4BF]',
-                    )}
-                  >
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <span className={cn(active && 'font-semibold')}>{item.title}</span>
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      'block h-[2px] rounded-full transition-all duration-200',
-                      active ? 'w-5 bg-[#123FFF]' : 'w-0 bg-transparent',
-                    )}
-                  />
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex items-center gap-2.5">
-            <span className="font-mono-tabular mr-1.5 text-xs font-medium text-[#6B7388]">
-              {String(activeIndex + 1).padStart(2, '0')} /{' '}
-              {String(items.length).padStart(2, '0')}
-            </span>
-            <button
-              type="button"
-              onClick={() => stepBy(-1)}
-              aria-label="Previous brand"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#CFD6E6] bg-white text-[#0D1126] transition-colors duration-150 hover:border-[#0D1126] hover:bg-[#F7F9FE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#123FFF]"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => stepBy(1)}
-              aria-label="Next brand"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#CFD6E6] bg-white text-[#0D1126] transition-colors duration-150 hover:border-[#0D1126] hover:bg-[#F7F9FE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#123FFF]"
-            >
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
           </div>
         </div>
       </div>

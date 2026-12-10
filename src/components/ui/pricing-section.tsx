@@ -2,14 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { NumberFlowGroup } from '@number-flow/react';
 import { motion, useReducedMotion } from 'motion/react';
-import {
-  ArrowLeft,
-  ArrowRight,
-  Calendar,
-  Headphones,
-  ShieldCheck,
-  Zap,
-} from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import {
   PRICING_PLANS,
@@ -24,29 +17,6 @@ export interface PricingSectionProps {
   onSelectPlan?: (plan: SelectedPlanState) => void;
   className?: string;
 }
-
-const ENGAGEMENT_STANDARDS = [
-  {
-    icon: Zap,
-    title: 'Client-owned ad accounts',
-    detail: 'Direct billing with zero hidden media markups',
-  },
-  {
-    icon: Calendar,
-    title: 'Flexible retainers',
-    detail: 'Adjust or scale scopes cleanly with 30-day notice',
-  },
-  {
-    icon: Headphones,
-    title: 'Senior execution team',
-    detail: 'Direct communication with the strategists doing the work',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Tailored scopes',
-    detail: 'Deliverables calibrated to your channels and goals',
-  },
-];
 
 function getCardsPerView() {
   if (typeof window === 'undefined') return 3;
@@ -318,11 +288,6 @@ export function PricingSection({ onSelectPlan, className }: PricingSectionProps)
             </span>
           </h2>
 
-          <p className="mt-5 text-base leading-relaxed text-[#4A5268]">
-            Structured retainer models for creative execution, social growth, and
-            performance acquisition—designed to scale calmly as your brand matures.
-          </p>
-
           {/* Monthly / Yearly Animated Billing Toggle */}
           <div className="mt-8 flex flex-col items-center justify-center gap-3">
             <div
@@ -506,37 +471,6 @@ export function PricingSection({ onSelectPlan, className }: PricingSectionProps)
           </div>
         </div>
       </NumberFlowGroup>
-
-      <div className="relative mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        {/* Editorial Scope Note */}
-        <p className="mt-4 text-center text-xs leading-relaxed text-[#6B7388]">
-          Indicative retainer guide — final scope, channel mix, and creative
-          cadence are calibrated to your brand during discovery. Ad spend is
-          billed directly by platforms.
-        </p>
-
-        {/* Bottom 4-Column Engagement Standards */}
-        <div className="mt-10 grid gap-6 border-t border-[#E5E9F2] pt-8 sm:grid-cols-2 lg:grid-cols-4">
-          {ENGAGEMENT_STANDARDS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div key={item.title} className="flex items-start gap-3.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#123FFF]">
-                  <Icon className="h-4 w-4" aria-hidden="true" />
-                </div>
-                <div>
-                  <p className="font-display text-sm font-semibold text-[#0D1126]">
-                    {item.title}
-                  </p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-[#4A5268]">
-                    {item.detail}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
     </section>
   );
 }

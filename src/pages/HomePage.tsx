@@ -59,28 +59,6 @@ export function HomePage() {
       {/* SECTION 3: APPROACH (#approach)                                          */}
       {/* ========================================================================= */}
       <section id="approach" className="scroll-mt-24">
-        {/* Working Methodology & 90-Day Rhythm */}
-        <div className="border-t border-[#E5E9F2] bg-[#F7F9FE] py-14 sm:py-18 lg:py-20">
-          <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 text-sm font-medium text-[#4A5268]">
-                <span
-                  className="inline-block h-[3px] w-5 rounded-full bg-[#C2F81A]"
-                  aria-hidden="true"
-                />
-                <span>Operating Approach</span>
-              </div>
-              <h2 className="font-display mt-3 text-balance text-3xl font-bold tracking-tight text-[#0D1126] sm:text-4xl lg:text-5xl">
-                Clear sequences, verifiable tracking, and zero black-box management.
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#4A5268] sm:text-lg">
-                Good marketing operations feel calm and predictable. Here is how Klido
-                onboards accounts, inspects diagnostic hygiene, and collaborates week to week.
-              </p>
-            </div>
-          </div>
-        </div>
-
         {/* How We Work Process Timeline */}
         <HowWeWorkSection />
       </section>
